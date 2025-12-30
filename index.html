@@ -1,0 +1,180 @@
+const birthday = new Date("2025-01-01 00:00:00").getTime();
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love 🎂❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:'Comic Sans MS', cursive;
+background:linear-gradient(#ffd1e8,#fff);
+text-align:center;
+overflow:hidden;
+}
+
+.page{
+display:none;
+padding:20px;
+height:100vh;
+overflow-y:auto;
+}
+
+.active{display:block;}
+
+button{
+padding:14px 26px;
+border:none;
+border-radius:30px;
+font-size:18px;
+background:#ff69b4;
+color:white;
+margin:10px;
+cursor:pointer;
+}
+
+.heart{
+font-size:80px;
+animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+50%{transform:scale(1.2);}
+}
+
+.cat{
+width:180px;
+border-radius:20px;
+margin:15px 0;
+}
+
+.sparkle{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:floatUp 5s linear forwards;
+opacity:0.7;
+}
+
+@keyframes floatUp{
+to{transform:translateY(-110vh);opacity:0;}
+}
+
+.countdown{
+font-size:22px;
+color:#ff1493;
+margin-top:15px;
+}
+
+.final{
+font-size:26px;
+color:#ff1493;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_4b8c2b6a67.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h2>Hii my love 🥰</h2>
+<img class="cat" src="https://i.imgur.com/JR6XG2F.png">
+<p>I have a surprise for you 🎁</p>
+<button onclick="next(2)">YES 😍</button>
+<button onclick="tease()">NO 😜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h2>Are you ready? 😏💖</h2>
+<img class="cat" src="https://i.imgur.com/1X6R9Fv.png">
+<button onclick="next(3)">Of course 💕</button>
+</div>
+
+<!-- PAGE 3 COUNTDOWN -->
+<div class="page" id="p3">
+<h2>🎂 Birthday Countdown 🎂</h2>
+<img class="cat" src="https://i.imgur.com/DfZ9YQx.png">
+<div class="countdown" id="countdown"></div>
+<button onclick="next(4)">Continue 💗</button>
+</div>
+
+<!-- PAGE 4 MESSAGE -->
+<div class="page" id="p4">
+<h2>For You 🥹❤️</h2>
+
+<p>
+From being just normal friends texting daily 💬,<br><br>
+I never imagined you’d become my favourite notification 📱💖.<br><br>
+I was someone who never believed in love,<br>
+but you taught me how beautiful it can feel 🫶✨.<br><br>
+Thank you for handling my anger 😅,<br>
+my childish side 🧸 and everything about me.<br><br>
+Today you turn 18 🎉🎂 — a new chapter of your life,<br>
+and I promise to stand with you always 🤍.<br><br>
+I love you more than words can explain ❤️
+</p>
+
+<button onclick="next(5)">I love you ❤️</button>
+</div>
+
+<!-- PAGE 5 FINAL -->
+<div class="page" id="p5">
+<div class="heart">❤️</div>
+<div class="final">Forever yours,<br>my Prince 👑❤️</div>
+</div>
+
+<script>
+function next(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+}
+
+function tease(){
+alert("NO is not an option 😌💖");
+}
+
+function playMusic(){
+document.getElementById("music").play();
+}
+
+/* Countdown */
+const birthday = new Date("2025-01-01 00:00:00").getTime(); 
+// ⬆️ CHANGE DATE TO HIS BIRTHDAY (YYYY-MM-DD)
+
+setInterval(()=>{
+const now = new Date().getTime();
+const diff = birthday - now;
+
+if(diff > 0){
+const d = Math.floor(diff/(1000*60*60*24));
+const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const m = Math.floor((diff%(1000*60*60))/(1000*60));
+document.getElementById("countdown").innerHTML =
+`${d} days ${h} hrs ${m} min left 💕`;
+}else{
+document.getElementById("countdown").innerHTML =
+"🎉 HAPPY BIRTHDAY MY LOVE 🎂❤️";
+}
+},1000);
+
+/* Sparkles */
+setInterval(()=>{
+let s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML=Math.random()>0.5?"✨":"💗";
+s.style.left=Math.random()*100+"%";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),5000);
+},1200);
+</script>
+
+</body>
+</html>
